@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import AppHeader from "../../components/AppHeader";
+import ClientNameInput from "../../components/ClientNameInput";
 import { Bell, ClipboardList, Trash2, X, CheckCircle2, Circle, Camera } from "lucide-react";
 
 function autoGrow(el: HTMLTextAreaElement | null) {
@@ -466,7 +467,9 @@ function ScheduleContent() {
 
             <div style={{ marginBottom: 12 }}>
               <label style={labelSt}>Nombre *</label>
-              <input type="text" value={taskName} onChange={e => setTaskName(e.target.value)} placeholder="Nombre del cliente" style={inputSt} />
+              <ClientNameInput value={taskName} onChange={setTaskName} style={inputSt}
+                colors={{ panel: PANEL, line: LINE, hover: HOVER, text: TEXT, muted: MUTED }}
+                onSelect={c => { setTaskName(c.name); setTaskEmail(c.email || ""); setTaskPhone(c.phone || ""); setTaskAddress(c.address || ""); }} />
             </div>
             <div style={{ marginBottom: 12 }}>
               <label style={labelSt}>Empresa</label>
